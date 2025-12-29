@@ -1,6 +1,7 @@
+import { FontAwesome5 } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
-import Animated, { useSharedValue, withTiming } from 'react-native-reanimated';
+import { ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSharedValue, withTiming } from 'react-native-reanimated';
 import Card from '../../components/Card';
 import { cards, CardType } from '../../constants/cards';
 
@@ -9,14 +10,14 @@ const ExploreScreen: React.FC = () => {
   const animationValue = useSharedValue(0);
 
   const drawCard = () => {
-    // Filtrar carta actual para evitar repetición
-    const availableCards = card ? cards.filter(c => c.name !== card.name) : cards;
+    // Si hay carta, filtra para no repetir la misma inmediatamente
+    const availableCards = card ? cards.filter(c => c.id !== card.id) : cards;
     const randomIndex = Math.floor(Math.random() * availableCards.length);
     const newCard = availableCards[randomIndex];
 
     setCard(newCard);
 
-    // Reiniciar animación de opacidad
+    // Reiniciar animación
     animationValue.value = 0;
     animationValue.value = withTiming(1, { duration: 500 });
   };
@@ -28,9 +29,13 @@ const ExploreScreen: React.FC = () => {
     >
       <View style={styles.container}>
         <Text style={styles.title}>Juego Hot para Parejas</Text>
+
+        {/* Carta */}
         <Card card={card} animationValue={animationValue} />
+
+        {/* Botón de dados */}
         <TouchableOpacity style={styles.button} onPress={drawCard}>
-          <Text style={styles.buttonText}>Sacar carta</Text>
+          <FontAwesome5 name="dice" size={28} color="#fff" />
         </TouchableOpacity>
       </View>
     </ImageBackground>
@@ -48,7 +53,18 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: 'rgba(0,0,0,0.4)',
   },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#fff', marginBottom: 20, textAlign: 'center' },
-  button: { backgroundColor: '#e74c3c', paddingVertical: 15, paddingHorizontal: 40, borderRadius: 10 },
-  buttonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  button: {
+    marginTop: 30,
+    backgroundColor: '#e74c3c',
+    padding: 20,
+    borderRadius: 50,
+    elevation: 5,
+  },
 });
